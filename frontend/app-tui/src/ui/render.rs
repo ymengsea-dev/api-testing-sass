@@ -1,5 +1,7 @@
+// UI rendering layer for the Ratatui
 use crate::controller::AppState;
 use crate::ui::components::{render_input_box, render_header, render_detail};
+// Ratatui components used to construct your interface
 use:: ratatui::{
     layout::{Constraint, Direction, Layout},
     style::{Color, Style},
@@ -8,34 +10,41 @@ use:: ratatui::{
 };
 
 pub fn render(frame: &mut Frame, state: &AppState){
+    // create a box with border four side
     let outer_block = Block::default().borders(Borders::ALL);
+    // cal the inner areas
     let inner_area = outer_block.inner(frame.area());
+    // draws the box into termimal ui
     frame.render_widget(outer_block, frame.area());
 
+    // split inner area into vertical block
     let main_layout = Layout::default()
         .direction(Direction::Vertical)
         .constraints([
-            Constraint::Length(5),
-            Constraint::Min(1),
-            Constraint::Length(3),
+            Constraint::Length(5), // block 0: heigh 5 row
+            Constraint::Min(1), // block 1: min heigh 1 row
+            Constraint::Length(3), // block: 2 heigh 2 row
         ])
         .split(inner_area);
 
-    // header
-    render_header(frame, main_layout[0]);
+    // header block
+    // draws ui for header into block 0 
+    render_header(frame, main_layout[0]); 
 
-    // footer
+    // footer block
+    // draw ui for footer into block 2
     render_input_box(frame, main_layout[2], state);
 
-    // body content split
+    // split body content into 2 piece
     let content_layout = Layout::default()
         .direction(Direction::Horizontal)
             .constraints([
-                Constraint::Percentage(25),
-                Constraint::Percentage(75),
+                Constraint::Percentage(25), // block 0: sidebar
+                Constraint::Percentage(75), // block 1: details
             ])
             .split(main_layout[1]);
-
+    
+    // split sidebar into 2 piece
     let sidebar_layout = Layout::default()
         .direction(Direction::Vertical)
             .constraints([
@@ -44,7 +53,7 @@ pub fn render(frame: &mut Frame, state: &AppState){
             ])
             .split(content_layout[0]);
     
-    // selected menu in sidebar
+    // draws selected menu in sidebar
     let list_items: Vec<ListItem> = state
         .items
         .iter()
