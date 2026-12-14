@@ -1,6 +1,6 @@
 import jwt
 from passlib.context import CryptContext
-from app.core.config import SECRET_KEY, TOKEN_EXPIRE_MINUTES, ALGORITHM
+from app.core.config import SECRET_KEY, ACCESS_TOKEN_EXPIRE_MINUTES, ALGORITHM
 from datetime import datetime, timezone, timedelta
 from uuid import UUID
 
@@ -17,7 +17,7 @@ def generate_access_token(user_id: UUID, username: str, email: str):
         "sub": str(user_id),
         "username": username,
         "email": email,
-        "exp": datetime.now(timezone.utc) + timedelta(minutes=int(TOKEN_EXPIRE_MINUTES)),
+        "exp": datetime.now(timezone.utc) + timedelta(minutes=int(ACCESS_TOKEN_EXPIRE_MINUTES)),
     }
     return jwt.encode(encode, SECRET_KEY, algorithm=ALGORITHM)
 

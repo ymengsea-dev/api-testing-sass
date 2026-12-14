@@ -9,6 +9,7 @@ asttokens==3.0.2
 async-lru==2.4.0
 attrs==26.1.0
 babel==2.18.0
+bcrypt==5.1.0
 beautifulsoup4==4.15.0
 bleach==6.4.0
 certifi==2026.10.23
@@ -102,6 +103,7 @@ pydantic-extra-types==2.11.1
 pydantic-settings==2.16.4
 pydantic_core==2.50.5
 Pygments==2.21.0
+PyJWT==2.15.1
 python-dateutil==3.0.0
 python-dotenv==1.2.4
 python-json-logger==4.2.0
