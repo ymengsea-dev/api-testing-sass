@@ -91,6 +91,48 @@ def get_all_endpoints_service(db: Session):
 
     return response
 
+def get_endpoint_by_id_service(id: UUID, db: Session):
+
+    endpoint = (
+        db.query(Endpoint)
+        .filter(Endpoint.id == id)
+        .first()
+    )
+        
+    if endpoint is None:
+            raise HTTPException(
+                status_code=404,
+                detail= f"endpoint with the id {id} not found"
+            )
+    
+    fields = []
+
+    if endpoint.body:
+        for key, value in endpoint.body.items():
+            field = Field(
+                name=key,
+                inferred_type=type(value).__name__,
+                required=False
+            )
+            fields.append(field)
+
+    data = EndpointOut(
+                id = endpoint.id,
+                name = endpoint.name,
+                url = endpoint.base_url,
+                method = endpoint.method,
+                field = fields,
+            )
+    
+    response = ApiResponse (
+            success= True,
+            status=status.HTTP_201_CREATED,
+            message= "success create new endpoint",
+            data= data,
+        )
+    
+    return response
+
 def delete_endpoint_by_id_service(id: UUID, db: Session):
 
     endpoint = (

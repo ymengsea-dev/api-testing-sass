@@ -23,6 +23,14 @@ class UserAlreadyExistsError(AppException):
             code="user_already_exists",
             details={"field": field},
         )
+class AlreadyExists(AppException):
+    def __init__(self, field: str):
+        super().__init__(
+            message=f"{field.capitalize()} already exists",
+            status_code=400,
+            code="already_exists",
+            details={"field": field},
+        )
 
 class NotFoundError(AppException):
     def __init__(self, resource: str):

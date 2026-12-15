@@ -1,3 +1,5 @@
+#  this domain for create endpoint by uploading raw curl commnad
+#  then turn it into name, method, req url, body etc.
 from fastapi import APIRouter, Depends, Form
 from sqlalchemy.orm import Session
 from app.dependencies import get_db

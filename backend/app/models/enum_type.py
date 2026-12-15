@@ -11,4 +11,5 @@ class HttpMethod(str, Enum):
 class TestStatus(str, Enum):
     FAILED = "Failed"
     PASSED = "Passed"
+    PENDING = "Pending"
 
