@@ -61,4 +61,56 @@ def get_test_endpoint_by_id_service(test_endpoint_id: UUID, db: Session):
         message = "success get test endpoint",
         data = TestEndpointOut.model_validate(test_endpoint),
     )
+
+def update_test_endpoint_service(test_endpoint_id: UUID, payload: TestEndpointCreate, db: Session):
+
+    test_endpoint = db.query(TestEndpoint).filter(TestEndpoint.id == test_endpoint_id).first()
+
+    if test_endpoint is None:
+        raise NotFoundError(f"Test endpoint with id {test_endpoint_id} is not found.")
+
+    if payload.name is not None:
+        test_endpoint.name = payload.name 
+
+    if payload.endpoint_id is not None:
+        test_endpoint.endpoint_id = payload.endpoint_id
+
+    existing = {c.id: c for c in test_endpoint.cases}
+
+    for case in payload.cases:
+        old = existing.get(case.test_endpoint_id)
+        if old is None:
+            raise NotFoundError("test endpoint case")
+        if case.test_case_id is not None:
+            old.test_case_id = case.test_case_id
+        if case.test_endpoint_id is not None:
+            old.test_endpoint_id = case.test_endpoint_id
+        if case.field_name is not None:
+            old.field_name = case.field_name
+
+    db.commit()
+    db.refresh(test_endpoint)
+
+    return ApiResponse (
+            success = True,
+            status = status.HTTP_200_OK,
+            message = "success updated test endpoint",
+            data = TestEndpointOut.model_validate(test_endpoint),
+    )
+
+def delete_test_endpoint_service(test_endpoint_id: UUID, db: Session):
+        
+    test_endpoint = db.query(TestEndpoint).filter(TestEndpoint.id == test_endpoint_id).first()
+
+    if test_endpoint is None:
+        raise NotFoundError(f"Test endpoint with id {test_endpoint_id} is not found.")
     
+    db.delete(test_endpoint)
+    db.commit()
+
+    return ApiResponse(
+        success= True,
+        status=status.HTTP_200_OK,
+        message=f"test endpoint with id {test_endpoint_id} have been deleted",
+        data=None,
+    )
